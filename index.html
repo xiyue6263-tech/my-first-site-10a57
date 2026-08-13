@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的个人主页</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(74, 144, 226, 0.25), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.22), transparent 30%),
+        linear-gradient(135deg, #0b1120 0%, #111827 100%);
+      color: #f8fafc;
+    }
+
+    a { text-decoration: none; }
+
+    .page {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 24px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.16);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7dd3fc, #a78bfa);
+      display: grid;
+      place-items: center;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .nav-button {
+      background: linear-gradient(135deg, #7dd3fc, #c084fc);
+      color: #0f172a;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(125,211,252,0.28);
+    }
+
+    .hero {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 28px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 30px 60px rgba(15,23,42,0.4);
+    }
+
+    .photo-wrap {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 500px;
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+    }
+
+    .photo-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.08) contrast(1.04);
+    }
+
+    .photo-badge {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #dbeafe;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .label {
+      width: fit-content;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(125, 211, 252, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      color: #7dd3fc;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.7rem, 5vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+    }
+
+    .intro {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.9;
+      color: #dbe3ee;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .info-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 18px 30px rgba(2,6,23,0.1);
+    }
+
+    .info-card h3 {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #dbe3ee;
+      line-height: 1.9;
+      font-size: 0.96rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 150px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #7dd3fc, #a78bfa);
+      color: #0f172a;
+      box-shadow: 0 18px 30px rgba(125, 211, 252, 0.25);
+    }
+
+    .btn.secondary {
+      color: #e2e8f0;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stats {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 30px rgba(2,6,23,0.12);
+    }
+
+    .card strong {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .card span {
+      color: #a5b4c9;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .photo-wrap { height: 420px; }
+      .stats { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 16px; }
+      .nav { flex-wrap: wrap; gap: 12px; }
+      .nav-links { width: 100%; justify-content: space-between; font-size: 0.8rem; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="brand">
+        <div class="brand-mark">喜</div>
+        <span>喜悦</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#about">关于</a>
+        <a href="#works">项目</a>
+        <a href="#skills">能力</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <a class="nav-button" href="#contact">联系我</a>
+    </header>
+
+    <main class="hero">
+      <div class="photo-wrap">
+        <img src="./微信头像.jpg" alt="个人照片" />
+        <div class="photo-badge">Dream Builder</div>
+      </div>
+
+      <section class="content" id="about">
+        <div class="label">About Me</div>
+        <h1>你好，<br />我是 喜悦</h1>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>成长历程</h3>
+            <ul>
+              <li>高考前：每天接近凌晨一点入睡，空教室自习超过 100 小时</li>
+              <li>连续四个月周末留校，自律与专注力持续增强</li>
+              <li>朋友圈入口关闭，短视频戒断长达一年，完成逆袭式提升</li>
+              <li>年级排名逆袭 300+，从被动到主动的成长实现了飞跃</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>学习与突破</h3>
+            <ul>
+              <li>阅读《百年孤独》《财富自由之路》《把时间当做朋友》等书籍</li>
+              <li>练习 YouTube 口语，提升听力与表达能力</li>
+              <li>持续力量训练，强化身体与意志力</li>
+              <li>创建个人 IP，持续输出内容，专注成长型表达</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>AI 与成长</h3>
+            <ul>
+              <li>研究 AI，并使用 WorkBuddy、Codex、Kimi、GitHub 等工具</li>
+              <li>做过个人数字名片页、匿名留言墙、Todo List 等项目</li>
+              <li>关注 AI 实际落地与痛点解决，而不是只停留在表面</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>未来规划</h3>
+            <ul>
+              <li>长期输出有价值内容，建立个人 IP</li>
+              <li>大一实现经济独立，毕业前追求财富自由</li>
+              <li>用一年时间成为英汉双语者，提高表达与写作能力</li>
+              <li>持续健身、读书，并朝创业者方向持续前进</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tags" id="skills">
+          <span class="tag">AI研究</span>
+          <span class="tag">前端开发</span>
+          <span class="tag">表达训练</span>
+          <span class="tag">心理学</span>
+          <span class="tag">阅读成长</span>
+          <span class="tag">创业思维</span>
+        </div>
+
+        <div class="actions" id="contact">
+          <a class="btn primary" href="https://wx.qq.com" target="_blank" rel="noopener noreferrer">微信：Romy_3X</a>
+          <a class="btn secondary" href="#works">查看项目</a>
+        </div>
+      </section>
+    </main>
+
+    <section class="stats" id="works">
+      <div class="card">
+        <strong>100h+</strong>
+        <span>自习时长</span>
+      </div>
+      <div class="card">
+        <strong>3</strong>
+        <span>作品项目</span>
+      </div>
+      <div class="card">
+        <strong>终生成长者</strong>
+        <span>持续成长</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
